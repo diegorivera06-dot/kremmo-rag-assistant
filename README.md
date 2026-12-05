@@ -39,3 +39,27 @@ El sistema integra 5 documentos PDF complementarios ubicados en `docs/` (total: 
     E --> H[(API Tavily Search)]
 
     B --> I[Respuesta con Citas + Panel de Trazabilidad]
+
+
+## Resumen de  comandos para su ejecucion .
+
+# 1. Descargar el repositorio
+git clone https://github.com/diegorivera06-dot/kremmo-rag-assistant.git
+
+# 2. Ingresar al proyecto
+cd kremmo-rag-assistant
+
+# 3. Crear entorno virtual
+python -m venv venv
+
+# 4. Activar entorno virtual
+.\venv\Scripts\Activate.ps1
+
+# 5. Instalar dependencias
+pip install -r requirements.txt
+
+# 6. Procesar documentos e indexar
+python ingest.py
+
+# 7. Ejecutar aplicación
+streamlit run app.py
