@@ -23,14 +23,19 @@ El sistema integra 5 documentos PDF complementarios ubicados en `docs/` (total: 
 
 ##  Arquitectura del Sistema
 
-``mermaid
-flowchart TD
     A[Usuario en Streamlit / Consola] --> B[Agente LLM: Groq openai/gpt-oss-120b]
+
     B -->|1. Consulta interna prioritaria| C[Tool: buscar_en_documentos]
+
     B -->|2. Datos operativos en vivo| D[Tool propia: consultar_loyverse_pos]
+
     B -->|3. Solo si no existe en fuentes internas| E[Tool: buscar_en_web]
+
+
     C --> F[(ChromaDB Persistente\n904 chunks / e5-small)]
+
     D --> G[(API REST Loyverse POS v1.0\n/receipts, /items, /inventory)]
+
     E --> H[(API Tavily Search)]
-    F & G & H --> B
+
     B --> I[Respuesta con Citas + Panel de Trazabilidad]
